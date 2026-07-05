@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Treino – 16 Semanas para Meia Maratona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4fb;
+    --bg-card:#ffffff;
+    --line:#c7d8ea;
+    --text:#1c2b3d;
+    --muted:#5b6b83;
+    --title-blue:#1f4e79;
+    --header-blue:#2e75b6;
+    --sep-bg:#e8f4fd;
+    --row-a:#e8deff;
+    --row-a-text:#3c1a8c;
+    --row-b:#d0e8ff;
+    --row-b-text:#0b3d7a;
+    --done-bg:#dcefe0;
+    --done-text:#2f6b3f;
+    --z1:#2e75b6;
+    --z2:#1f4e79;
+    --z3:#6a4fb3;
+    --z4:#3c1a8c;
+    --z5:#241157;
+    --gold:#b8860b;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,.display{font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.02em;}
+
+  .topbar{
+    max-width:1180px;
+    margin:0 auto;
+    padding:24px 18px 14px;
+  }
+  .topbar h1{
+    font-size:clamp(22px,4vw,30px);
+    font-weight:700;
+    color:var(--title-blue);
+    margin:0 0 4px;
+  }
+  .topbar .sub{
+    color:var(--muted);
+    font-size:13px;
+    margin:0 0 16px;
+  }
+
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .progress-track{
+    flex:1;
+    min-width:180px;
+    height:10px;
+    background:#dbe6f2;
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--header-blue);
+    width:0%;
+    transition:width .3s ease;
+  }
+  .progress-label{
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .reset-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:6px 12px;
+    border-radius:100px;
+    cursor:pointer;
+  }
+  .reset-btn:hover{color:var(--title-blue); border-color:var(--header-blue);}
+
+  .controls{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:6px 13px;
+    border-radius:100px;
+    cursor:pointer;
+  }
+  .chip-btn:hover{border-color:var(--header-blue); color:var(--title-blue);}
+  .chip-btn.active{background:var(--title-blue); color:#fff; border-color:var(--title-blue);}
+
+  .table-wrap{
+    max-width:1180px;
+    margin:0 auto 60px;
+    padding:0 18px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    width:100%;
+    min-width:920px;
+    border-collapse:collapse;
+    background:var(--bg-card);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(31,78,121,0.08);
+  }
+  thead th{
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:var(--header-blue);
+    color:#fff;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:10px 10px;
+    border-right:1px solid rgba(255,255,255,0.15);
+  }
+  thead th.check-col{width:34px; text-align:center;}
+  thead th:last-child{border-right:none;}
+
+  tbody tr.sep-row td{
+    background:var(--sep-bg);
+    color:var(--title-blue);
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.02em;
+    padding:9px 10px;
+  }
+  tbody tr.sep-row.fase-Retorno td{color:var(--z1);}
+  tbody tr.sep-row.fase-Construção td{color:var(--z2);}
+  tbody tr.sep-row.fase-Específico td{color:var(--z3);}
+  tbody tr.sep-row.fase-Taper td{color:var(--z4);}
+
+  tbody tr.data-row td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr.data-row.band-a td{background:var(--row-a); color:var(--row-a-text);}
+  tbody tr.data-row.band-b td{background:var(--row-b); color:var(--row-b-text);}
+  tbody tr.data-row.done td{background:var(--done-bg) !important; color:var(--done-text) !important;}
+  tbody tr.data-row.done .detalhes{text-decoration:line-through; opacity:0.75;}
+
+  td.check-col{text-align:center; width:34px;}
+  td.check-col input{
+    width:17px;height:17px;
+    cursor:pointer;
+    accent-color:var(--header-blue);
+  }
+  td.col-dia{font-weight:600; white-space:nowrap; font-size:12.5px;}
+  td.col-tipo{white-space:nowrap; font-size:12px; font-weight:600;}
+  td.col-detalhes{font-size:12.5px; min-width:220px;}
+  td.col-troca{font-size:11.5px; font-style:italic; opacity:0.85; min-width:160px;}
+  td.col-dist{white-space:nowrap; font-weight:600; font-size:12px;}
+  td.col-zona{white-space:nowrap; font-size:11px;}
+  td.col-obj{font-size:11.5px; opacity:0.9; min-width:170px;}
+
+  tr.data-row.tipo-PROVA td{background:#fdf3d9 !important; color:#7a5b0a !important; font-weight:700;}
+
+  footer{
+    max-width:1180px;
+    margin:0 auto 50px;
+    padding:0 18px;
+    color:var(--muted);
+    font-size:11.5px;
+  }
+
+  @media(max-width:700px){
+    td.col-troca, td.col-obj{display:none;}
+    thead th:nth-child(6), thead th:nth-child(9){display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>16 semanas até a meia maratona</h1>
+  <p class="sub">Retorno ao treino · condicionamento por zona de frequência cardíaca · marque os treinos concluídos</p>
+
+  <div class="progress-row">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 112 concluídos</div>
+    <button class="reset-btn" id="resetBtn">Limpar progresso</button>
+  </div>
+
+  <div class="controls" id="phaseNav"></div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="check-col">✓</th>
+        <th>Semana</th>
+        <th>Dia</th>
+        <th>Tipo</th>
+        <th>Detalhes do treino</th>
+        <th>Troca</th>
+        <th>Dist. / Duração</th>
+        <th>Zona</th>
+        <th>Objetivo</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<footer>
+  Progresso salvo automaticamente neste navegador. Se o bpm ultrapassar a zona indicada, reduza o ritmo ou caminhe até voltar à zona correta.
+</footer>
+
+<script>
+const DATA = [{"semana": "Semana 1", "fase": "Retorno", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Funcional leve: glúteos, core e mobilidade de quadril", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Preparar tendões e articulações"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida muito leve, bpm < 155, caminha se necessário", "troca": "—", "dist": "3 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Ativar base cardiovascular"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Giro livre indoor, carga leve, sem esforço", "troca": "Natação 30min leve OU caminhada rápida 40min", "dist": "35 min", "zona": "Z2 (125-140 bpm)", "objetivo": "Volume aeróbico sem impacto"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Corrida leve com foco em cadência (>170 ppm)", "troca": "—", "dist": "3 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Mecânica de corrida"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Membros inferiores leve: agachamento e avanço", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Força de base"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Assimilação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa leve e contínua, bpm < 155", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Endurance base"}]}, {"semana": "Semana 2", "fase": "Retorno", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Membros inferiores: agachamento, avanço, elevação de quadril", "troca": "—", "dist": "45-55 min", "zona": "N/A", "objetivo": "Força funcional base"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve monitorando bpm – manter < 155", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Consolidação aeróbica"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Cardiovascular variado, 10min ritmo moderado", "troca": "Pular corda 20min Z2 OU elíptico 35min", "dist": "35-40 min", "zona": "Z2-Z3", "objetivo": "Estimular vias metabólicas"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Corrida progressiva: 2km Z2 + 1km Z3 + 1km Z2", "troca": "—", "dist": "4 km", "zona": "Z2-Z3 (125-155 bpm)", "objetivo": "Progressão controlada"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força geral com foco em execução", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Resistência muscular"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa leve e contínua", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Adaptação ao volume"}]}, {"semana": "Semana 3", "fase": "Retorno", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Membros inferiores + estabilizadores – foco na execução", "troca": "—", "dist": "45-55 min", "zona": "N/A", "objetivo": "Fortalecimento de base"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve com foco na cadência e postura", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Fluidez de movimento"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Alternando giro rápido e carga moderada", "troca": "Aeróbico variado na academia 40min", "dist": "40-45 min", "zona": "Z2-Z3", "objetivo": "Volume aeróbico variado"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Tempo Run leve: 1km aquec. + 2km Z3 + 1km volta", "troca": "—", "dist": "4 km", "zona": "Z2-Z3 (125-155 bpm)", "objetivo": "Ritmo de controle"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Foco em core e estabilizadores do quadril", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Prevenção de lesões"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa progressiva, últimos 2km em Z3", "troca": "—", "dist": "6 km", "zona": "Z2 a Z3 (125-155 bpm)", "objetivo": "Endurance e transição"}]}, {"semana": "Semana 4", "fase": "Retorno", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Manutenção: força geral e flexibilidade", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Manutenção física"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve regenerativa", "troca": "—", "dist": "3 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Oxigenação muscular"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo regenerativo, carga bem leve", "troca": "Caminhada acelerada 35min ou natação leve", "dist": "30 min", "zona": "Z2 (125-140 bpm)", "objetivo": "Giro solto regenerativo"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Avaliação: 3km em Z2, registrar bpm e comparar com sem 1", "troca": "—", "dist": "3 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Avaliar evolução cardiovascular"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força leve de fechamento de bloco", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Manutenção"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Descanso"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa de fechamento do bloco", "troca": "—", "dist": "6 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Consistência e base"}]}, {"semana": "Semana 5", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força com foco em potência de quadril e estabilidade", "troca": "—", "dist": "50-60 min", "zona": "N/A", "objetivo": "Base de força para velocidade"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve com progressão de ritmo no último km", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Construção de base"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Cardiovascular aeróbico com 2x10min Z3", "troca": "Natação 40min Z2-Z3 OU elíptico 45min", "dist": "45 min", "zona": "Z2-Z3", "objetivo": "Capacidade cardiovascular"}, {"dia": "Quinta", "tipo": "Corrida - Fartlek", "detalhes": "Fartlek: 8x (2min forte Z3-Z4 + 2min trote Z2)", "troca": "—", "dist": "7 km aprox.", "zona": "Z2-Z4 (variável)", "objetivo": "Variação de ritmo e economia de corrida"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Membros inferiores e explosão controlada", "troca": "—", "dist": "50 min", "zona": "N/A", "objetivo": "Potência de base"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa em Z2 constante", "troca": "—", "dist": "8 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Endurance aeróbico"}]}, {"semana": "Semana 6", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Membros inferiores: força e explosão controlada", "troca": "—", "dist": "50-60 min", "zona": "N/A", "objetivo": "Potência de base"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve com strides (4x20s aceleração suave ao final)", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Reativar velocidade de pernas"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "HIIT leve: 5x3min Z3-Z4 com recuperação", "troca": "Pular corda com intervalos 5x2min OU remo ergômetro 35min", "dist": "45 min", "zona": "Z3-Z4", "objetivo": "Estímulo metabólico"}, {"dia": "Quinta", "tipo": "Corrida - Séries", "detalhes": "Séries: 5x400m Z4 com 2min trote de recuperação", "troca": "—", "dist": "5 km aprox.", "zona": "Z4 (155-170 bpm)", "objetivo": "Velocidade neuromuscular"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Core e estabilizadores – foco em anti-rotação", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Estabilidade para longas"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa com últimos 2km em Z3", "troca": "—", "dist": "9 km", "zona": "Z2 a Z3", "objetivo": "Endurance e transição de ritmo"}]}, {"semana": "Semana 7", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força funcional: glúteos, core anti-rotação", "troca": "—", "dist": "50 min", "zona": "N/A", "objetivo": "Estabilidade para distâncias longas"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Tempo Run: 1km aquec. + 4km Z3 + 1km volta", "troca": "—", "dist": "6 km", "zona": "Z3 (140-155 bpm)", "objetivo": "Ritmo sustentado"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Aeróbico variado com blocos moderados", "troca": "Natação aeróbica 45min OU caminhada rápida em subida 40min", "dist": "45-50 min", "zona": "Z2-Z3", "objetivo": "Volume sem impacto"}, {"dia": "Quinta", "tipo": "Corrida - Tiros", "detalhes": "Tiros: 8x100m forte (90-95% esforço) com volta em trote entre os tiros", "troca": "—", "dist": "5 km aprox.", "zona": "Z4-Z5 (esforço quase máximo)", "objetivo": "Potência e recrutamento neuromuscular"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Isquiotibiais, panturrilha e mobilidade de tornozelo", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Prevenção de lesão"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa constante em Z2", "troca": "—", "dist": "10 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Marco dos 10km"}]}, {"semana": "Semana 8", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força manutenção – sem excesso de volume", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Manutenção muscular"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida regenerativa leve", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Recuperação ativa"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo leve regenerativo", "troca": "Caminhada 30min ou alongamento dinâmico", "dist": "35 min", "zona": "Z2", "objetivo": "Regenerativo"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Corrida leve + 4 strides de 20s ao final", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Manutenção neuromuscular"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força leve e mobilidade – semana de absorção", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Absorção dos estímulos"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Semana de recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa moderada", "troca": "—", "dist": "8 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Absorção dos estímulos"}]}, {"semana": "Semana 9", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força com foco em isquiotibiais e panturrilha", "troca": "—", "dist": "50 min", "zona": "N/A", "objetivo": "Prevenção de lesão"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Tempo Run: 1km aquec. + 5km Z3 + 1km volta", "troca": "—", "dist": "7 km", "zona": "Z3 (140-155 bpm)", "objetivo": "Limiar aeróbico"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Cardiovascular com blocos Z3", "troca": "Natação 45min com blocos moderados OU elíptico 50min", "dist": "50 min", "zona": "Z2-Z3", "objetivo": "Suporte aeróbico"}, {"dia": "Quinta", "tipo": "Corrida - Séries", "detalhes": "Séries: 4x1km Z4 com 2min trote de recuperação", "troca": "—", "dist": "7 km aprox.", "zona": "Z4 (155-170 bpm)", "objetivo": "VO2max e velocidade"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força e explosão – agachamento, step-up, saltos controlados", "troca": "—", "dist": "50 min", "zona": "N/A", "objetivo": "Potência para longas"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa com últimos 3km em Z3", "troca": "—", "dist": "12 km", "zona": "Z2 a Z3", "objetivo": "Endurance progressivo"}]}, {"semana": "Semana 10", "fase": "Construção", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força manutenção + mobilidade", "troca": "—", "dist": "45 min", "zona": "N/A", "objetivo": "Manutenção e mobilidade"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve em Z2", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Recuperação ativa"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo aeróbico moderado", "troca": "Natação 40min aeróbica OU remo ergômetro 40min", "dist": "40 min", "zona": "Z2-Z3", "objetivo": "Volume complementar"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Tempo Run: 1km + 6km Z3 + 1km", "troca": "—", "dist": "8 km", "zona": "Z3 (140-155 bpm)", "objetivo": "Limiar estendido"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força completa com foco em membros inferiores", "troca": "—", "dist": "50 min", "zona": "N/A", "objetivo": "Base para fase específica"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa em Z2 constante", "troca": "—", "dist": "13 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Base de endurance"}]}, {"semana": "Semana 11", "fase": "Específico", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força manutenção – baixo volume, alta qualidade", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Manutenção sem fadiga"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Tempo Run em zona de prova: 1km + 6km Z3-Z4 + 1km", "troca": "—", "dist": "8 km", "zona": "Z3-Z4 (pace ~5:15/km)", "objetivo": "Memorizar ritmo de prova"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Aeróbico leve – recuperação ativa", "troca": "Natação leve 35min OU caminhada 30min", "dist": "40 min", "zona": "Z2", "objetivo": "Recuperação ativa"}, {"dia": "Quinta", "tipo": "Corrida - Séries", "detalhes": "Séries: 5x1km Z4 com 90s de recuperação", "troca": "—", "dist": "7 km aprox.", "zona": "Z4 (155-170 bpm)", "objetivo": "VO2max – semana específica"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força manutenção leve + mobilidade", "troca": "—", "dist": "35 min", "zona": "N/A", "objetivo": "Manutenção"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa com 5km finais em zona de prova", "troca": "—", "dist": "15 km", "zona": "Z2-Z3 / zona prova", "objetivo": "Simulação parcial de prova"}]}, {"semana": "Semana 12", "fase": "Específico", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força manutenção leve", "troca": "—", "dist": "40 min", "zona": "N/A", "objetivo": "Manutenção"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve em Z2", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Recuperação ativa"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo aeróbico leve", "troca": "Natação leve 30min OU elíptico 35min", "dist": "35 min", "zona": "Z2", "objetivo": "Regenerativo"}, {"dia": "Quinta", "tipo": "Corrida - Fartlek", "detalhes": "Fartlek longo: 6x3min forte Z3-Z4 + 3min trote Z2, dentro de 10km contínuos", "troca": "—", "dist": "10 km", "zona": "Z2-Z4 (variável)", "objetivo": "Simulação de variação de ritmo de prova"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Força e mobilidade – semana de absorção", "troca": "—", "dist": "35 min", "zona": "N/A", "objetivo": "Semana de absorção"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Semana de absorção"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa com 4km finais em zona de prova", "troca": "—", "dist": "14 km", "zona": "Z2-Z3 / zona prova", "objetivo": "Simulação de ritmo final"}]}, {"semana": "Semana 13", "fase": "Específico", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força manutenção – muito leve", "troca": "—", "dist": "30-40 min", "zona": "N/A", "objetivo": "Manutenção sem acumular fadiga"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Tempo Run: 1km + 8km em zona de prova + 1km", "troca": "—", "dist": "10 km", "zona": "Z3 (zona prova)", "objetivo": "Teste de ritmo de prova"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo regenerativo leve", "troca": "Caminhada 25min ou alongamento", "dist": "30 min", "zona": "Z2", "objetivo": "Recuperação ativa"}, {"dia": "Quinta", "tipo": "Corrida - Séries", "detalhes": "Séries: 3x1km Z4 com 2min trote de recuperação", "troca": "—", "dist": "5 km aprox.", "zona": "Z4 (155-170 bpm)", "objetivo": "Manutenção de velocidade"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Ativação leve: glúteos e core", "troca": "—", "dist": "25 min", "zona": "N/A", "objetivo": "Ativação"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Simulação parcial: 16km – bloco final em zona de prova", "troca": "—", "dist": "16 km", "zona": "Z2-Z3 / zona prova", "objetivo": "Máximo de endurance pré-taper"}]}, {"semana": "Semana 14", "fase": "Específico", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Força muito leve – mobilidade e ativação", "troca": "—", "dist": "30 min", "zona": "N/A", "objetivo": "Mobilidade"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve em Z2", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Recuperação ativa"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo leve regenerativo", "troca": "Natação muito leve 25min", "dist": "30 min", "zona": "Z2", "objetivo": "Regenerativo"}, {"dia": "Quinta", "tipo": "Corrida - Tiros", "detalhes": "Tiros leves: 6x80m controlados, foco em técnica (sem esforço máximo)", "troca": "—", "dist": "4 km aprox.", "zona": "Z3-Z4 (submáximo)", "objetivo": "Ativação neuromuscular pré-taper"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Ativação leve pré-taper", "troca": "—", "dist": "25 min", "zona": "N/A", "objetivo": "Transição para taper"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Recuperação"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida longa final antes do taper", "troca": "—", "dist": "14 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Última carga de endurance"}]}, {"semana": "Semana 15", "fase": "Taper", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Ativação leve: glúteos e core apenas", "troca": "—", "dist": "20-25 min", "zona": "N/A", "objetivo": "Ativação sem fadiga"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida leve em Z2", "troca": "—", "dist": "4 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Manutenção sem carga"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo leve 20-25min", "troca": "Natação muito leve 20min OU caminhada 25min", "dist": "25 min", "zona": "Z2", "objetivo": "Manutenção aeróbica leve"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Corrida com 2km em zona de prova", "troca": "—", "dist": "4 km", "zona": "Z2-Z3 / zona prova", "objetivo": "Manutenção de ritmo"}, {"dia": "Sexta", "tipo": "Força", "detalhes": "Ativação muito leve: mobilidade e core", "troca": "—", "dist": "15 min", "zona": "N/A", "objetivo": "Ativação"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Descanso"}, {"dia": "Domingo", "tipo": "Corrida", "detalhes": "Corrida curta e leve", "troca": "—", "dist": "5 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Conservar forma"}]}, {"semana": "Semana 16", "fase": "Taper", "dias": [{"dia": "Segunda", "tipo": "Força", "detalhes": "Ativação muito leve: glúteos e mobilidade", "troca": "—", "dist": "15-20 min", "zona": "N/A", "objetivo": "Ativação pré-prova"}, {"dia": "Terça", "tipo": "Corrida", "detalhes": "Corrida muito leve com 3x20s strides suaves", "troca": "—", "dist": "3 km", "zona": "Z2 (125-140 bpm)", "objetivo": "Manutenção neuromuscular"}, {"dia": "Quarta", "tipo": "Ciclismo / Troca", "detalhes": "Ciclismo muito leve 15-20min", "troca": "Caminhada 20min ou nada", "dist": "20 min", "zona": "Z2", "objetivo": "Manutenção mínima"}, {"dia": "Quinta", "tipo": "Corrida", "detalhes": "Corrida curta com 1km em zona de prova", "troca": "—", "dist": "3 km", "zona": "Z2-Z3", "objetivo": "Ativar ritmo"}, {"dia": "Sexta", "tipo": "Descanso", "detalhes": "Descanso total – hidratação e nutrição", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Preparação final"}, {"dia": "Sábado", "tipo": "Descanso", "detalhes": "Descanso total – dormir cedo", "troca": "—", "dist": "—", "zona": "N/A", "objetivo": "Descanso pré-prova"}, {"dia": "Domingo", "tipo": "PROVA", "detalhes": "🏁 MEIA MARATONA – 21km", "troca": "—", "dist": "21 km", "zona": "Zona de prova / Z3", "objetivo": "META: quebrar 1:50 / bater PR"}]}];
+const STORAGE_KEY = 'plano-treino-progresso';
+
+function loadProgress(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  }catch(e){ return {}; }
+}
+function saveProgress(state){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+let progress = loadProgress();
+
+const totalDays = DATA.reduce((acc,w)=>acc + w.dias.length, 0);
+
+const tbody = document.getElementById('tbody');
+const phaseNav = document.getElementById('phaseNav');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+
+const phases = [...new Set(DATA.map(w=>w.fase))];
+phaseNav.innerHTML = `<button class="chip-btn active" data-fase="all">Todas</button>` +
+  phases.map(f=>`<button class="chip-btn" data-fase="${f}">${f}</button>`).join('');
+
+phaseNav.addEventListener('click', e=>{
+  const btn = e.target.closest('.chip-btn');
+  if(!btn) return;
+  phaseNav.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const fase = btn.dataset.fase;
+  document.querySelectorAll('tr[data-fase]').forEach(row=>{
+    row.style.display = (fase==='all' || row.dataset.fase===fase) ? '' : 'none';
+  });
+});
+
+function updateProgress(){
+  const done = Object.values(progress).filter(Boolean).length;
+  const pct = Math.round((done/totalDays)*100);
+  progressFill.style.width = pct + '%';
+  progressLabel.textContent = `${done} / ${totalDays} concluídos`;
+}
+
+DATA.forEach(week=>{
+  const sepRow = document.createElement('tr');
+  sepRow.className = `sep-row fase-${week.fase}`;
+  sepRow.dataset.fase = week.fase;
+  sepRow.innerHTML = `<td colspan="9">▶ ${week.semana} &nbsp;|&nbsp; ${week.fase}</td>`;
+  tbody.appendChild(sepRow);
+
+  week.dias.forEach((d, i)=>{
+    const rowId = `${week.semana}-${d.dia}`;
+    const band = i % 2 === 0 ? 'band-a' : 'band-b';
+    const tipoClass = d.tipo === 'PROVA' ? 'tipo-PROVA' : '';
+    const tr = document.createElement('tr');
+    tr.className = `data-row ${band} ${tipoClass}`;
+    tr.dataset.fase = week.fase;
+    tr.dataset.rowId = rowId;
+    if(progress[rowId]) tr.classList.add('done');
+
+    tr.innerHTML = `
+      <td class="check-col"><input type="checkbox" ${progress[rowId] ? 'checked' : ''}></td>
+      <td class="col-dia">${week.semana.replace('Semana ','S')}</td>
+      <td class="col-dia">${d.dia}</td>
+      <td class="col-tipo">${d.tipo}</td>
+      <td class="col-detalhes detalhes">${d.detalhes}</td>
+      <td class="col-troca">${d.troca && d.troca !== '—' ? d.troca : '—'}</td>
+      <td class="col-dist">${d.dist}</td>
+      <td class="col-zona">${d.zona}</td>
+      <td class="col-obj">${d.objetivo}</td>
+    `;
+
+    const checkbox = tr.querySelector('input[type="checkbox"]');
+    checkbox.addEventListener('change', ()=>{
+      progress[rowId] = checkbox.checked;
+      tr.classList.toggle('done', checkbox.checked);
+      saveProgress(progress);
+      updateProgress();
+    });
+
+    tbody.appendChild(tr);
+  });
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(!confirm('Limpar todo o progresso marcado?')) return;
+  progress = {};
+  saveProgress(progress);
+  document.querySelectorAll('tr.data-row').forEach(tr=>{
+    tr.classList.remove('done');
+    tr.querySelector('input[type="checkbox"]').checked = false;
+  });
+  updateProgress();
+});
+
+updateProgress();
+</script>
+</body>
+</html>
